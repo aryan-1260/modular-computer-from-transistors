@@ -1,0 +1,11 @@
+00500093  // 0x00: addi x1, x0, 5        -> x1 = 5
+00a00113  // 0x04: addi x2, x0, 10       -> x2 = 10
+002081b3  // 0x08: add  x3, x1, x2       -> x3 = 15 (0xf)
+00302023  // 0x0c: sw   x3, 0(x0)        -> MEM[0] = 15
+00002203  // 0x10: lw   x4, 0(x0)        -> x4 = 15
+00402223  // 0x14: sw   x4, 4(x0)        -> MEM[4] = 15
+00208463  // 0x18: beq  x1, x2, +8       -> NOT taken (5 != 10), PC -> 0x1c
+00500293  // 0x1c: addi x5, x0, 5        -> x5 = 5 (matches x1)
+00508463  // 0x20: beq  x1, x5, +8       -> TAKEN (5 == 5), PC jumps to 0x28!
+06300313  // 0x24: addi x6, x0, 99       -> SKIPPED if branch works
+00602423  // 0x28: sw   x6, 8(x0)        -> MEM[8] = x (or 0, definitely NOT 99)

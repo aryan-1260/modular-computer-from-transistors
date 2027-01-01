@@ -20,7 +20,7 @@ signed_adder adder (
     .N(N),
     .V(V),
     .Z(Z),
-    .S(adder_out);
+    .S(adder_out)
 );
 
 barrel_shifter shifter (
